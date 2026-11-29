@@ -85,7 +85,7 @@ This project is **the auction house and the limited-stock marketplace** (section
 - Blacksmith: 9.
 - Item upgrades: 10.
 - Magic cauldron: 17.
-- Mounts and stables: 20.
+- Mounts, stables and the barn: 20.
 - Blacksmith and alchemy cities: 41.
 - Mayor cities: 57.
 - The capital: 69.
@@ -516,6 +516,7 @@ How a trip works:
 | PvP (direct attack or tournament) | another hero | "vs heroes" bonuses | no | PvP win or loss |
 | Dungeon | a chain of dungeon enemies | "in dungeons" bonuses | yes | dungeon stage |
 | Army run | random army soldiers | "in dungeons" bonuses | yes | dungeon stage, at 10 kills |
+| Training dummy | a training dummy | none | no | nothing (practice only) |
 
 **Before the first turn**
 1. Each side's strength is set: class stats, gear (by durability) and set bonuses. Against the game's enemies, the hero's active potions then multiply it (see 4, Potions).
@@ -593,6 +594,12 @@ How a trip works:
 - Each class has its own tree. **Generic** powers are open to every class.
 - Heroic powers (★) are the strongest of each class.
 - Some passives are designed with three strength levels; only the first is in play today.
+
+**Training dummy (powers page):**
+- From the powers page, a player can test their hero's **equipped** power against a training dummy. Without an equipped power the test is not available.
+- The dummy is a contract enemy of the hero's level (casual strength) and fights back with normal attacks; it has no power.
+- The fight follows the normal battle rules but stops after **9 rounds per side** (each side acts at most 9 times), even if both are still standing. It can end earlier if one side falls.
+- The player watches it as a normal replay. It is free and unlimited and leaves nothing behind: no rewards, no XP, no gear wear, no records, and active potions are not used up.
 
 **Power tree:**
 - Powers are arranged in rows by cost.
@@ -729,6 +736,7 @@ How a trip works:
 - restocking the market;
 - repairs;
 - gem slots (2500 each);
+- the barn (10000, once);
 - dungeon entry;
 - gold mounts and skins;
 - auction bids.
@@ -750,6 +758,12 @@ How a trip works:
 | Imperial Horse | +50% | 10000 |
 
 - Skin: Bourgeois House, 15000 gold.
+
+**Barn:**
+- A hero builds the barn at their house **once**, from level 20, for **10000 gold**. It belongs to that hero only.
+- Without a barn no mount can be bought, neither with gold nor with real money: the player is told to build the barn first.
+- The barn building only shows at the hero's house once it is built.
+- Heroes who already owned a mount when the barn arrived got it for free.
 
 **Real-money cosmetics (euros):**
 
