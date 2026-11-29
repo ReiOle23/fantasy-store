@@ -595,6 +595,12 @@ How a trip works:
 - Heroic powers (★) are the strongest of each class.
 - Some passives are designed with three strength levels; only the first is in play today.
 
+**Magic tower:**
+- A hero builds the magic tower at their house **once**, at any level, for **5000 gold**. It belongs to that hero only.
+- Without it the hero cannot unlock or equip a power: the player is told to build the tower first.
+- The tower only shows at the hero's house once it is built.
+- Heroes who already had a power when the tower arrived got it for free.
+
 **Training dummy (powers page):**
 - From the powers page, a player can test their hero's **equipped** power against a training dummy. Without an equipped power the test is not available.
 - The dummy is a contract enemy of the hero's level (casual strength) and fights back with normal attacks; it has no power.
@@ -737,6 +743,7 @@ How a trip works:
 - repairs;
 - gem slots (2500 each);
 - the barn (10000, once);
+- the magic tower (5000, once);
 - dungeon entry;
 - gold mounts and skins;
 - auction bids.
