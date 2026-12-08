@@ -811,10 +811,110 @@ How a trip works:
 
 ### 16. Letters
 
-- Heroes receive letters for: contract reports, PvP fights, tournament results, world events, auctions and rewards.
+- Heroes receive letters for: contract reports, PvP fights, tournament results, world events, local city events, auctions and rewards.
 - Letters are deleted after **3 days**, except a tournament prize that has not been collected yet.
 
-### 17. Open questions: rules not yet enforced or not built
+### 17. Living cities
+
+Cities grow and shrink over time. A city's population, houses and wealth are **shared by every player** and are separate from each hero's own city level (see 2).
+
+**City state**
+
+| Value | Meaning |
+|---|---|
+| **Population** | Inhabitants. It stays between 50% and 300% of the city's founding population; **Dredfort** never goes below its founding population. |
+| **Houses** | Each house holds 10 inhabitants. Destroyed or abandoned houses become **ruins**. |
+| **Treasury** | The city's own gold. It is never paid out to heroes. |
+| **Prosperity** | 0–100. How rich and busy the city is; 50 is stable. |
+| **Health** | 0–100. Below 50 no children are born. |
+| **Safety** | 0–100. Falls during wars and raids. |
+| **Public buildings** | Walls, healer's house, market hall and guild hall, each at level 0–3. |
+
+**Founding values** (10 inhabitants per house, like the city's look today):
+
+| Cities (required level) | Population | Houses | Tax per inhabitant a day | Price factor `k` |
+|---|---|---|---|---|
+| level 1 | 200 | 20 | 0.25 | 1 |
+| level 9 | 400 | 40 | 0.25 | 1 |
+| level 21 | 600 | 60 | 0.375 | 1.5 |
+| level 41 | 800 | 80 | 0.375 | 1.5 |
+| level 57 | 1000 | 100 | 0.5 | 2 |
+| capital | 1200 | 120 | 0.75 | 2.5 |
+
+A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safety 80 and no public buildings.
+
+**Activity: what heroes do in a city**
+- Every day a city counts its **activity points**: 1 per contract finished (won or lost), 1 per gathering trip finished, 1 per 200 gold spent or earned in its market, 1 per 200 gold donated, and 2 per full army run during a Great War there.
+- **Only players' heroes count.** Bots never do.
+- **Activity ratio** = average daily points of the last 7 days ÷ (reference activity × population ÷ founding population). The **reference activity** is the city's average daily points over the 30 days before living cities started (at least 1). A ratio of 1 means "as busy as it was then for its size". As a city grows, the same heroes are spread over more people, so growth slows down by itself.
+
+**The daily update** (00:00 UTC, together with the daily rewards), city by city, in this order:
+1. **Treasury:** `+ population × tax` (×1.5 under Higher Taxes) `+ 15 × contracts finished + donations − 1 × houses − 5 × public building levels`. Contract rewards paid to heroes don't change. The treasury can't go above `120 × houses + 20 000 × k`.
+2. **Prosperity** moves 20% of the way towards `25 + 25 × min(activity ratio, 2) + 10 × min(1, treasury ÷ (30 × houses)) + 5 × market hall level`, plus event effects.
+3. **Health** moves 25% of the way towards `65 + 5 × healer's house level − 60 × overcrowding`, −15 if prosperity is under 30, plus event effects. Overcrowding = how far the population goes over the houses' room, as a share: 0 with free houses, 0.1 with 10% too many people.
+4. **Safety** moves 30% of the way towards 80, or during a Great War towards `80 − 60 × (1 − defence)`.
+5. **Population** changes by, per day:
+
+   | Change | Amount | Why |
+   |---|---|---|
+   | Births | `population × 0.3% × (health − 50) ÷ 50 × free share of the houses' room` | healthy town with free houses |
+   | Migration | `population × 0.5% × (prosperity − 50) ÷ 50` | rich towns attract people (only while houses are free); poor towns lose them |
+   | Overcrowding | `− population × 1% × overcrowding` | too many people for the houses |
+   | Flight | `− population × 0.5% × (shortfall of health under 40 + shortfall of safety under 40) ÷ 40` | illness and fear |
+   | War | `− population × 3% × (1 − defence)` per war day | |
+   | Plague | `− population × 1.2% × (1 − 0.2 × healer's house level) × (1 − cure)` per plague day | |
+
+6. **Houses and buildings:**
+   - Each war day, `3% × (1 − defence)` of the houses become ruins. A fire turns 2–5% of them into ruins at once.
+   - When the population fills 85% of the houses' room, the city builds up to `1 + houses ÷ 40` houses that day, for `300 × k` gold each (a ruin is rebuilt for half), always keeping `10 × houses` gold in the treasury.
+   - Otherwise, spare gold raises one public building by one level for `2000 × level × k` gold, in the order walls, healer's house, market hall, guild hall. Level `n` needs a population of at least `founding population × (0.75 + 0.25 × n)`.
+   - After 7 days in a row with fewer people than half the houses' room, one house is abandoned and becomes a ruin.
+
+**Defending a city**
+- **Defence** = `min(0.9, 0.2 × walls level + 0.8 × min(1, full army runs done there during the war ÷ (population ÷ 40)))`. A city of 200 needs 5 full runs to be fully defended.
+- An undefended war costs about 10% of the population and some houses. A defended one costs about 1–2%.
+
+**How heroes help a city directly**
+- **Donations:** at the governor, a hero gives at least 100 gold to the treasury. It counts as activity (see above).
+- **Potions against the plague:** during a plague, a hero gives the city any potion from their inventory and gets 20 city experience. **Cure** = `min(0.8, potions given during this plague ÷ (population ÷ 20))`.
+- **Rebuild contracts:** while a city has ruins, its board holds up to `min(ruins, 5)` rebuild contracts. They are short, have no fight, pay like a short casual contract, and each one rebuilds a ruin for free.
+
+**What size and wealth change for heroes**
+
+| Effect | Rule | At founding |
+|---|---|---|
+| Contract board | `50 × √(population ÷ founding population)`, rounded, between 20 and 80, plus 5 per guild hall level; a third under King Penalty | 50 |
+| Contract gold and XP | × `(0.8 + 0.4 × prosperity ÷ 100)` | ×1.0 at prosperity 50 |
+| Epic and legendary contracts | above prosperity 50, epic goes from 25% up to 30% and legendary from 5% up to 7% at prosperity 100, in proportion; casual and unusual contracts make up the rest | 25% / 5% |
+| Market stock | `5 + city level + market hall level` | unchanged |
+| The city's look | one house per house, up to **160**, ruins shown burnt, plus its public buildings | today's look |
+| City screen | population, the three bars with their trend, and the chronicle of the last 7 days | — |
+
+**World events (see 8) also change the city:** Town Festival +10 prosperity; Abundance Day +10 health and 1.5× births; Great Tournament +5 prosperity; Great War −20 prosperity, −15 health, war losses; King Penalty −10 prosperity; Higher Taxes −15 prosperity and taxes ×1.5.
+
+**Local events**
+
+| Event | Lasts | Effect |
+|---|---|---|
+| Plague | 7 days | health −50 (−20% of that per healer's house level), plague deaths |
+| Poor harvest | 5 days | prosperity −15, no births |
+| Fire | at once | 2–5% of the houses become ruins |
+| Bandit raids | 5 days | safety −30 |
+| Refugees | at once | +3–6% population, taken from a city that had a war or a plague in the last 10 days |
+| Good harvest | 5 days | births ×1.5, health +5 |
+| Merchant caravan | at once | treasury `+20 × houses`; prosperity +10 for 3 days |
+| Founders' day | 3 days | prosperity +10 |
+
+- Once a day, before the update, the **chronicler** (the game's AI storyteller) reads the state of the world and chooses local events from this table, with values inside its ranges. It also writes each changed city's chronicle, **in English**. The game refuses any choice outside these rules.
+- **Limits:**
+  - at most 3 new local events a day in the whole world;
+  - at most one local event at a time in a city;
+  - at most one harmful event every 15 days in a city;
+  - no harmful event in a city under 70% of its founding population, or during a Great War there.
+- If the chronicler doesn't choose in time, the game picks up to 2 events at random under the same limits and uses ready-made texts.
+- Every player whose hero has city experience in that city gets a letter for each local event, in their own language.
+
+### 18. Open questions: rules not yet enforced or not built
 
 Each item is either a bug or a decision still to be made. None of them is a rule.
 
@@ -830,3 +930,4 @@ Each item is either a bug or a decision still to be made. None of them is a rule
 10. **Not active yet:** mission time reduction, the Merfolk legendary-drop bonus and the free power from level 17.
 11. **Abundance Day** doubles the trip's yield, but the collection mini-game ignores the double.
 12. **Endless fights:** if neither side can hurt the other, a fight has no turn limit.
+13. **Living cities (see 17)** are not built yet.
