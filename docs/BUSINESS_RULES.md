@@ -822,7 +822,7 @@ Cities grow and shrink over time. A city's population, houses and wealth are **s
 
 | Value | Meaning |
 |---|---|
-| **Population** | Inhabitants. It stays between 50% and 300% of the city's founding population; **Dredfort** never goes below its founding population. |
+| **Population** | Inhabitants, split into four groups: **soldiers**, **poor**, **bourgeois** and **rich** (see Population groups). The total stays between 50% and 300% of the city's founding population; **Dredfort** never goes below its founding population. |
 | **Houses** | Each house holds 10 inhabitants. Destroyed or abandoned houses become **ruins**. |
 | **Treasury** | The city's own gold. It is never paid out to heroes. |
 | **Prosperity** | 0–100. How rich and busy the city is; 50 is stable. |
@@ -843,16 +843,45 @@ Cities grow and shrink over time. A city's population, houses and wealth are **s
 
 A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safety 80 and no public buildings.
 
+**Population groups**
+
+| Cities | Soldiers | Poor | Bourgeois | Rich |
+|---|---|---|---|---|
+| level 1 | 5% | 65% | 25% | 5% |
+| level 9 | 5% | 60% | 30% | 5% |
+| level 21 | 6% | 55% | 32% | 7% |
+| level 41 | 7% | 50% | 35% | 8% |
+| level 57 | 8% | 45% | 37% | 10% |
+| capital | 10% | 40% | 38% | 12% |
+
+- **Soldiers** guard the city. They pay no taxes and are paid 0.5 gold a day each from the treasury. They raise safety and defence.
+- **Poor, bourgeois and rich** pay taxes: `0.5×`, `1.5×` and `5×` the city's tax per inhabitant.
+- **Prosperity moves people between groups.** Each day, with `m = 0.4% × |prosperity − 50| ÷ 50`:
+  - above 50, `m` of the poor become bourgeois and `m ÷ 2` of the bourgeois become rich;
+  - below 50, `m` of the rich become bourgeois and `m` of the bourgeois become poor;
+  - at 50 nobody moves.
+
+  A busy town (prosperity 80) goes from 65% poor and 5% rich to about 27% poor and 22% rich in a year; a neglected one (35) slowly gets poorer.
+- **The garrison** aims at `5% + 2.5% × walls level` of the population. While it is short, up to 1% of the poor join each day. If the treasury can't pay the soldiers, 5% of them desert that day and become poor.
+- **Each population change (see the daily update) is shared between the groups** in proportion to their size, weighted as follows:
+  - births go to the poor, bourgeois and rich in proportion (the children of soldiers are born poor);
+  - newcomers are 70% poor, 25% bourgeois and 5% rich;
+  - people leaving because the city is poor are poor or bourgeois only;
+  - in flight, the rich count double;
+  - in war deaths, soldiers count triple;
+  - in plague deaths, the poor count double;
+  - overcrowding hits only the poor.
+
 **Activity: what heroes do in a city**
 - Every day a city counts its **activity points**: 1 per contract finished (won or lost), 1 per gathering trip finished, 1 per 200 gold spent or earned in its market, 1 per 200 gold donated, and 2 per full army run during a Great War there.
 - **Only players' heroes count.** Bots never do.
 - **Activity ratio** = average daily points of the last 7 days ÷ (reference activity × population ÷ founding population). The **reference activity** is the city's average daily points over the 30 days before living cities started (at least 1). A ratio of 1 means "as busy as it was then for its size". As a city grows, the same heroes are spread over more people, so growth slows down by itself.
 
 **The daily update** (00:00 UTC, together with the daily rewards), city by city, in this order:
-1. **Treasury:** `+ population × tax` (×1.5 under Higher Taxes) `+ 15 × contracts finished + donations − 1 × houses − 5 × public building levels`. Contract rewards paid to heroes don't change. The treasury can't go above `120 × houses + 20 000 × k`.
+1. **Treasury:** `+ tax × (0.5 × poor + 1.5 × bourgeois + 5 × rich)` (×1.5 under Higher Taxes) `− 0.5 × soldiers` `+ 15 × contracts finished + donations − 1 × houses − 5 × public building levels`. Contract rewards paid to heroes don't change. The treasury can't go above `120 × houses + 20 000 × k`.
 2. **Prosperity** moves 20% of the way towards `25 + 25 × min(activity ratio, 2) + 10 × min(1, treasury ÷ (30 × houses)) + 5 × market hall level`, plus event effects.
 3. **Health** moves 25% of the way towards `65 + 5 × healer's house level − 60 × overcrowding`, −15 if prosperity is under 30, plus event effects. Overcrowding = how far the population goes over the houses' room, as a share: 0 with free houses, 0.1 with 10% too many people.
-4. **Safety** moves 30% of the way towards 80, or during a Great War towards `80 − 60 × (1 − defence)`.
+4. **Safety** moves 30% of the way towards `min(100, 60 + 400 × soldiers' share of the population)` (80 with 5% soldiers), minus `60 × (1 − defence)` during a Great War.
 5. **Population** changes by, per day:
 
    | Change | Amount | Why |
@@ -869,10 +898,11 @@ A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safet
    - When the population fills 85% of the houses' room, the city builds up to `1 + houses ÷ 40` houses that day, for `300 × k` gold each (a ruin is rebuilt for half), always keeping `10 × houses` gold in the treasury.
    - Otherwise, spare gold raises one public building by one level for `2000 × level × k` gold, in the order walls, healer's house, market hall, guild hall. Level `n` needs a population of at least `founding population × (0.75 + 0.25 × n)`.
    - After 7 days in a row with fewer people than half the houses' room, one house is abandoned and becomes a ruin.
+7. **Groups:** people move between groups with prosperity, the garrison recruits or deserts (see Population groups).
 
 **Defending a city**
-- **Defence** = `min(0.9, 0.2 × walls level + 0.8 × min(1, full army runs done there during the war ÷ (population ÷ 40)))`. A city of 200 needs 5 full runs to be fully defended.
-- An undefended war costs about 10% of the population and some houses. A defended one costs about 1–2%.
+- **Defence** = `min(0.9, 0.2 × walls level + min(0.4, 4 × soldiers' share) + 0.8 × min(1, full army runs done there during the war ÷ (population ÷ 40)))`. A city of 200 needs 5 full runs to be fully defended by heroes; its 5% of soldiers add 0.2.
+- A war with no heroes defending costs about 8% of the population (more if it has lost its soldiers) and some houses. A defended one costs about 1–2%.
 
 **How heroes help a city directly**
 - **Donations:** at the governor, a hero gives at least 100 gold to the treasury. It counts as activity (see above).
@@ -887,8 +917,8 @@ A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safet
 | Contract gold and XP | × `(0.8 + 0.4 × prosperity ÷ 100)` | ×1.0 at prosperity 50 |
 | Epic and legendary contracts | above prosperity 50, epic goes from 25% up to 30% and legendary from 5% up to 7% at prosperity 100, in proportion; casual and unusual contracts make up the rest | 25% / 5% |
 | Market stock | `5 + city level + market hall level` | unchanged |
-| The city's look | one house per house, up to **160**, ruins shown burnt, plus its public buildings | today's look |
-| City screen | population, the three bars with their trend, and the chronicle of the last 7 days | — |
+| The city's look | one house per house, up to **160**: cottages, houses and manors in the shares of poor, bourgeois and rich; ruins shown burnt; soldiers in the streets in their share; plus its public buildings | today's look |
+| City screen | population and its four groups, the three bars with their trend, and the chronicle of the last 7 days | — |
 
 **World events (see 8) also change the city:** Town Festival +10 prosperity; Abundance Day +10 health and 1.5× births; Great Tournament +5 prosperity; Great War −20 prosperity, −15 health, war losses; King Penalty −10 prosperity; Higher Taxes −15 prosperity and taxes ×1.5.
 
@@ -915,7 +945,7 @@ A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safet
 - Every player whose hero has city experience in that city gets a letter for each local event, in their own language.
 
 **Records**
-- Every city's values are kept **for every day**: population, houses, ruins, treasury, prosperity, health, safety, public building levels, activity points by kind, and each part of the day's change (taxes, upkeep and spending; births, migration, overcrowding, flight, war and plague deaths; houses built, ruined and abandoned; buildings raised). Nothing is overwritten: any past day of any city can be looked up.
+- Every city's values are kept **for every day**: population and each of its four groups, houses, ruins, treasury, prosperity, health, safety, public building levels, activity points by kind, and each part of the day's change (taxes, upkeep and spending; births, migration, overcrowding, flight, war and plague deaths; houses built, ruined and abandoned; buildings raised; people moving between groups, soldiers recruited and deserting). Nothing is overwritten: any past day of any city can be looked up.
 - Every choice the chronicler makes is kept, **accepted or refused**: the city, the event, the value, its reason and, if refused, which limit it broke. The chronicle texts, the information the chronicler was given, and whether the day's events came from the chronicler or were picked at random (and why) are kept too.
 - Every event, donation, potion given and rebuild contract is kept with its hero, city and date.
 
