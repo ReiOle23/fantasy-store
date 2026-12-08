@@ -914,6 +914,11 @@ A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safet
 - If the chronicler doesn't choose in time, the game picks up to 2 events at random under the same limits and uses ready-made texts.
 - Every player whose hero has city experience in that city gets a letter for each local event, in their own language.
 
+**Records**
+- Every city's values are kept **for every day**: population, houses, ruins, treasury, prosperity, health, safety, public building levels, activity points by kind, and each part of the day's change (taxes, upkeep and spending; births, migration, overcrowding, flight, war and plague deaths; houses built, ruined and abandoned; buildings raised). Nothing is overwritten: any past day of any city can be looked up.
+- Every choice the chronicler makes is kept, **accepted or refused**: the city, the event, the value, its reason and, if refused, which limit it broke. The chronicle texts, the information the chronicler was given, and whether the day's events came from the chronicler or were picked at random (and why) are kept too.
+- Every event, donation, potion given and rebuild contract is kept with its hero, city and date.
+
 ### 18. Open questions: rules not yet enforced or not built
 
 Each item is either a bug or a decision still to be made. None of them is a rule.
