@@ -931,13 +931,14 @@ A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safet
 | Plague | 7 days | health −50 (−20% of that per healer's house level), plague deaths |
 | Poor harvest | 5 days | prosperity −15, no births |
 | Fire | at once | 2–5% of the houses become ruins |
-| Bandit raids | 5 days | safety −30 |
+| Bandit raids | 5 days | bandits attack and plunder the city: 2–5% of its houses burn down at once, and safety −30 |
 | Refugees | at once | +3–6% population, taken from a city that had a war or a plague in the last 10 days |
 | Good harvest | 5 days | births ×1.5, health +5 |
 | Merchant caravan | at once | treasury `+20 × houses`; prosperity +10 for 3 days |
 | Founders' day | 3 days | prosperity +10 |
+| Construction | at once | the city builds 1–5 houses from its treasury at the usual price (ruins first, at half price), never going below its reserve of `10 × houses` |
 
-- Once a day, before the update, the **chronicler** (the game's AI storyteller) reads the state of the world and chooses local events from this table, with values inside its ranges. It also writes each changed city's chronicle, **in English**. The game refuses any choice outside these rules.
+- Once a day, before the update, the **chronicler** (the game's AI storyteller) is asked **once**. From one line of figures per city, it chooses **at most 3** local events from this table, with values inside its ranges, and writes one sentence of chronicle for each, **in English**. It decides only which events happen; the formulas above decide every number. Any choice outside these rules is dropped and recorded, and it gets no second try.
 - **Limits:**
   - at most 3 new local events a day in the whole world;
   - at most one local event at a time in a city;
