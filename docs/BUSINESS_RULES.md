@@ -449,7 +449,7 @@ How a trip works:
 ### 9. Missions
 
 **Contract board**
-- Each city has **one board shared by all players**. It holds 50 contracts, or 16 under King Penalty.
+- Each city has **one board shared by all players**. It holds 50 contracts, or 16 under King Penalty. A living city's board follows its size and its guild hall, and also holds its rebuild contracts (see 17).
 - The board refills every 5 minutes. The first hero to accept a contract takes it.
 - **Starting city:** after every refill, Dredfort's board holds at least 10–20 contracts of level 1–2 (a new random number each time, at most the board size). If it has fewer, higher contracts are swapped for beginner ones.
 - **Contract types:**
@@ -460,6 +460,8 @@ How a trip works:
   | 25% | **epic** | rare equipment |
   | 5% | **legendary** | legendary equipment and a "great enemy" kill |
 
+  In a living city above prosperity 50, epic and legendary contracts are more frequent (see 17).
+
   - Equipment is made for the hero who accepts the contract, at the contract's level.
 - **Contract length** decides the rewards:
 
@@ -469,7 +471,7 @@ How a trip works:
   | medium | ×1.6 | 70–100% | 27–33 | 3–4 |
   | long | ×1.9 | 90–130% | 33–40 | 4–5 |
 
-  - Base gold = random between `4 + 2 × level` and `10 + 6 × level`, × the length multiplier.
+  - Base gold = random between `4 + 2 × level` and `10 + 6 × level`, × the length multiplier (and × the prosperity multiplier of a living city, see 17).
   - Base XP = the XP share of `50 × level² ÷ (1 + level^0.6)`, so a hero levels up in about `1 + level^0.6` contracts (2 at level 1, 9 at level 30, 17 at level 100).
   - Epic contracts pay ×1.3 gold and XP; legendary contracts pay ×1.8.
 - **To accept a contract:**
@@ -861,7 +863,7 @@ A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safet
   - below 50, `m` of the rich become bourgeois and `m` of the bourgeois become poor;
   - at 50 nobody moves.
 
-  A busy town (prosperity 80) goes from 65% poor and 5% rich to about 27% poor and 22% rich in a year; a neglected one (35) slowly gets poorer.
+  A busy town (prosperity 80) goes from 65% poor and 5% rich to about 40% poor and 14% rich in a year (newcomers keep arriving poor); a neglected one (35) slowly gets poorer, to about 70% poor.
 - **The garrison** aims at `5% + 2.5% × walls level` of the population. While it is short, up to 1% of the poor join each day. If the treasury can't pay the soldiers, 5% of them desert that day and become poor.
 - **Each population change (see the daily update) is shared between the groups** in proportion to their size, weighted as follows:
   - births go to the poor, bourgeois and rich in proportion (the children of soldiers are born poor);
@@ -907,7 +909,7 @@ A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safet
 **How heroes help a city directly**
 - **Donations:** at the governor, a hero gives at least 100 gold to the treasury. It counts as activity (see above).
 - **Potions against the plague:** during a plague, a hero gives the city any potion from their inventory and gets 20 city experience. **Cure** = `min(0.8, potions given during this plague ÷ (population ÷ 20))`.
-- **Rebuild contracts:** while a city has ruins, its board holds up to `min(ruins, 5)` rebuild contracts. They are short, have no fight, pay like a short casual contract, and each one rebuilds a ruin for free.
+- **Rebuild contracts:** while a city has ruins, its board holds up to `min(ruins, 5)` rebuild contracts. They are short, have no fight, pay like a short casual contract of the city's lowest contract level, and each one rebuilds a ruin for free. Any hero may take one, whatever their level.
 
 **What size and wealth change for heroes**
 
@@ -965,4 +967,3 @@ Each item is either a bug or a decision still to be made. None of them is a rule
 10. **Not active yet:** mission time reduction, the Merfolk legendary-drop bonus and the free power from level 17.
 11. **Abundance Day** doubles the trip's yield, but the collection mini-game ignores the double.
 12. **Endless fights:** if neither side can hurt the other, a fight has no turn limit.
-13. **Living cities (see 17)** are not built yet.
