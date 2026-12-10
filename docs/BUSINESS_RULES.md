@@ -833,16 +833,16 @@ Cities grow and shrink over time. A city's population, houses and wealth are **s
 | **Safety** | 0–100. Falls during wars and raids. |
 | **Public buildings** | Walls, healer's house, market hall and guild hall, each at level 0–3. |
 
-**Founding values** (10 inhabitants per house, like the city's look today):
+**Founding values** (10 inhabitants per house):
 
 | Cities (required level) | Population | Houses | Tax per inhabitant a day | Price factor `k` |
 |---|---|---|---|---|
-| level 1 | 200 | 20 | 0.25 | 1 |
-| level 9 | 400 | 40 | 0.25 | 1 |
-| level 21 | 600 | 60 | 0.375 | 1.5 |
-| level 41 | 800 | 80 | 0.375 | 1.5 |
-| level 57 | 1000 | 100 | 0.5 | 2 |
-| capital | 1200 | 120 | 0.75 | 2.5 |
+| level 1 | 1,500 | 150 | 0.25 | 1 |
+| level 9 | 3,000 | 300 | 0.25 | 1 |
+| level 21 | 5,000 | 500 | 0.375 | 1.5 |
+| level 41 | 8,000 | 800 | 0.375 | 1.5 |
+| level 57 | 12,000 | 1,200 | 0.5 | 2 |
+| capital | 20,000 | 2,000 | 0.75 | 2.5 |
 
 A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safety 80 and no public buildings.
 
@@ -920,7 +920,7 @@ A city starts with a treasury of `30 × houses`, prosperity 50, health 70, safet
 | Contract gold and XP | × `(0.8 + 0.4 × prosperity ÷ 100)` | ×1.0 at prosperity 50 |
 | Epic and legendary contracts | above prosperity 50, epic goes from 25% up to 30% and legendary from 5% up to 7% at prosperity 100, in proportion; casual and unusual contracts make up the rest | 25% / 5% |
 | Market stock | `5 + city level + market hall level` | unchanged |
-| The city's look | one house per house, up to **160**: cottages, houses and manors in the shares of poor, bourgeois and rich; ruins shown burnt; soldiers in the streets in their share; plus its public buildings | today's look |
+| The city's look | one cottage per 10 poor, one house per 10 bourgeois; the rich live in a **manor** per 50 of them and a smaller **villa** per 10 of the rest. In cities above level 21, one in five groups of 50 poor and of 50 bourgeois lives in a **hostel** (a poor or a bourgeois one); in the capital every 50 poor and every 50 bourgeois do (only the rest live in cottages and houses). A city that would need more than **160** buildings draws 160, every kind in the same proportion, each building then standing for more people. Cities above level 21 are laid out in **ordered blocks**: straight streets, and each block a row of houses ringed by lanes. Ruins shown burnt; soldiers in the streets in their share; plus its public buildings | today's look |
 | City screen | population and its four groups, the three bars with their trend, and the chronicle of the last 7 days | — |
 
 **World events (see 8) also change the city:** Town Festival +10 prosperity; Abundance Day +10 health and 1.5× births; Great Tournament +5 prosperity; Great War −20 prosperity, −15 health, war losses; King Penalty −10 prosperity; Higher Taxes −15 prosperity and taxes ×1.5.
